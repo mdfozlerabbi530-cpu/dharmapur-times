@@ -1,4 +1,4 @@
-// Dharmapur Times — free deployable news website.
+// Times of Noakhali — free deployable news website.
 // No external dependencies: only Node.js built-ins (global fetch is used
 // for Supabase, Node >= 18).
 // Run: node server.js   (PORT env var, default 3000)
@@ -47,9 +47,9 @@ fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 
 const DEFAULT_DATA = {
   settings: {
-    siteName: 'ধর্মপুর টাইমস',
+    siteName: 'টাইমস অব নোয়াখালী',
     tagline: 'সত্যের পক্ষে, জনতার পাশে',
-    breaking: 'ধর্মপুর টাইমসে স্বাগতম — স্থানীয় সংবাদ, জনতার কণ্ঠস্বর আর উন্নয়নের খবর এখানে পাবেন।',
+    breaking: 'টাইমস অব নোয়াখালীতে স্বাগতম — স্থানীয় সংবাদ, জনতার কণ্ঠস্বর আর উন্নয়নের খবর এখানে পাবেন।',
     facebook: '',
     youtube: '',
     contact: 'যোগাযোগের তথ্য অ্যাডমিন প্যানেল থেকে বসান।',
@@ -58,10 +58,10 @@ const DEFAULT_DATA = {
   posts: [
     {
       id: 'welcome',
-      title: 'ধর্মপুর টাইমসে স্বাগতম',
+      title: 'টাইমস অব নোয়াখালীতে স্বাগতম',
       category: 'স্থানীয় সংবাদ',
       summary: 'এটি একটি নমুনা পোস্ট। অ্যাডমিন প্যানেল থেকে এটি ডিলিট করে আপনার প্রথম আসল খবর পোস্ট করতে পারবেন।',
-      body: 'ধর্মপুর টাইমসের ওয়েবসাইট তৈরি। এখানে স্থানীয় সংবাদ, জনতার কণ্ঠস্বর, উন্নয়নসহ নানা ক্যাটাগরির খবর প্রকাশ করা যাবে।\n\nঅ্যাডমিন প্যানেলে গিয়ে নতুন পোস্ট লিখুন, ছবি দিন, ক্যাটাগরি বেছে নিন, আর পাবলিশ করুন — সঙ্গে সঙ্গে পাবলিক সাইটে খবরটি দেখা যাবে।',
+      body: 'টাইমস অব নোয়াখালীর ওয়েবসাইট তৈরি। এখানে স্থানীয় সংবাদ, জনতার কণ্ঠস্বর, উন্নয়নসহ নানা ক্যাটাগরির খবর প্রকাশ করা যাবে।\n\nঅ্যাডমিন প্যানেলে গিয়ে নতুন পোস্ট লিখুন, ছবি দিন, ক্যাটাগরি বেছে নিন, আর পাবলিশ করুন — সঙ্গে সঙ্গে পাবলিক সাইটে খবরটি দেখা যাবে।',
       imageUrl: '',
       breaking: true,
       published: true,
@@ -191,7 +191,11 @@ const store = {
     if (!USE_SUPABASE) return data.settings;
     await ensureSeeded();
     const row = await sbOne('site_settings', '?id=eq.1');
-    return row ? rowToSettings(row) : JSON.parse(JSON.stringify(DEFAULT_DATA.settings));
+    const s = row ? rowToSettings(row) : JSON.parse(JSON.stringify(DEFAULT_DATA.settings));
+    // Rebrand migration (1 Jan 2027): old stored name/ticker -> Times of Noakhali.
+    if (s.siteName === 'ধর্মপুর টাইমস') s.siteName = 'টাইমস অব নোয়াখালী';
+    if (s.breaking) s.breaking = s.breaking.replaceAll('ধর্মপুর টাইমসে', 'টাইমস অব নোয়াখালীতে').replaceAll('ধর্মপুর টাইমস', 'টাইমস অব নোয়াখালী');
+    return s;
   },
   async saveSettings(settings) {
     if (!USE_SUPABASE) { data.settings = settings; saveData(); return settings; }
@@ -536,6 +540,6 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, '0.0.0.0', () => {
-  console.log(`Dharmapur Times running at http://localhost:${PORT} (${USE_SUPABASE ? 'Supabase mode' : 'local data.json mode'})`);
+  console.log(`Times of Noakhali running at http://localhost:${PORT} (${USE_SUPABASE ? 'Supabase mode' : 'local data.json mode'})`);
   console.log('Admin: http://localhost:' + PORT + '/admin  (set password on first visit)');
 });
