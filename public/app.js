@@ -17,7 +17,7 @@ async function load(){
     fetch('/api/posts').then(r=>r.json()),
   ]);
   siteSettings = s;
-  document.getElementById('siteName').textContent = s.siteName || 'ধর্মপুর টাইমস';
+  document.getElementById('siteName').textContent = s.siteName || 'টাইমস অব নোয়াখালী';
   document.getElementById('siteTagline').textContent = s.tagline || '';
   const adTop = document.getElementById('adTop'); if(adTop) adTop.innerHTML = s.adcode || '';
   const breakingPosts = posts.filter(p=>p.breaking);
