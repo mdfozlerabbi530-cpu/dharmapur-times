@@ -195,6 +195,7 @@ const store = {
     // Rebrand migration (1 Jan 2027): old stored name/ticker -> Times of Noakhali.
     if (s.siteName === 'ধর্মপুর টাইমস') s.siteName = 'টাইমস অব নোয়াখালী';
     if (s.breaking) s.breaking = s.breaking.replaceAll('ধর্মপুর টাইমসে', 'টাইমস অব নোয়াখালীতে').replaceAll('ধর্মপুর টাইমস', 'টাইমস অব নোয়াখালী');
+    if (s.contact) s.contact = s.contact.replaceAll('ধর্মপুর টাইমস এর', 'টাইমস অব নোয়াখালীর').replaceAll('ধর্মপুর টাইমস', 'টাইমস অব নোয়াখালী');
     return s;
   },
   async saveSettings(settings) {
